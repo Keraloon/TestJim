@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PokéKrillion — jusqu'où vont vos connaissances Pokémon ?</title>
+<meta name="description" content="Le jeu de connaissance obscur. Les réponses simples flottent. Les réponses rares plongent.">
+<meta name="theme-color" content="#59c9ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fff'/%3E%3Cpath d='M1 16a15 15 0 0 1 30 0z' fill='%23ee1515'/%3E%3Crect y='14' width='32' height='4' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff' stroke='%23111' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+
+<!-- Décor : océan (les poissons et les bulles sont ajoutés par app.js) -->
+<div id="scene" aria-hidden="true">
+  <div id="surface">
+    <div class="sky"></div>
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="wave back"></div>
+    <div class="wave front"></div>
+  </div>
+  <div id="swimmers"></div>
+  <canvas id="bubbles"></canvas>
+</div>
+
+<!-- En-tête : logo, zone actuelle, profondeur, aide -->
+<header class="top">
+  <a class="brand plate" href="#" id="brand" aria-label="Accueil PokéKrillion">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <circle cx="16" cy="16" r="13.5" fill="#fff" stroke="#101a33" stroke-width="3"></circle>
+      <path d="M2.5 16a13.5 13.5 0 0 1 27 0z" fill="#e8262d" stroke="#101a33" stroke-width="3" stroke-linejoin="round"></path>
+      <rect x="2" y="14.5" width="28" height="3" fill="#101a33"></rect>
+      <circle cx="16" cy="16" r="4.2" fill="#fff" stroke="#101a33" stroke-width="2.5"></circle>
+    </svg>
+    <span>Poke<b>Krillion</b></span>
+  </a>
+  <div class="top-right">
+    <div class="zone-now" id="zoneNow">Surface</div>
+    <div class="plate depth-pill" id="depthPill"><span class="lbl">Profondeur</span><span id="depthNum">0</span><small>m</small></div>
+    <button class="icon-btn" id="helpBtn" aria-label="Comment ça marche">?</button>
+  </div>
+</header>
+
+<!-- Jauge de profondeur (graduations ajoutées par app.js) -->
+<aside id="gauge" aria-hidden="true">
+  <div class="g-track"><div class="g-fill" id="gFill"></div></div>
+  <div class="g-ticks" id="gTicks"></div>
+  <div class="g-marker" id="gMarker"><i></i></div>
+</aside>
+
+<main>
+
+  <!-- ===================== ACCUEIL ===================== -->
+  <section id="home" class="screen">
+    <div class="hero">
+      <h1 class="wordmark"><span class="w1">Poke</span><span class="w2">Krillion</span></h1>
+      <p class="tagline">Jusqu'où vos connaissances vous emmènent-elles ?</p>
+      <svg class="sub" viewBox="0 0 220 280" aria-hidden="true">
+        <path d="M110 160 L36 276 L184 276Z" fill="#fff3a0" opacity=".5"></path>
+        <g class="sub-body" stroke="#101a33" stroke-width="5" stroke-linejoin="round">
+          <rect x="98" y="14" width="24" height="16" rx="4" fill="#3b4cca"></rect>
+          <rect x="20" y="80" width="34" height="44" rx="11" fill="#ffcb05"></rect>
+          <rect x="166" y="80" width="34" height="44" rx="11" fill="#ffcb05"></rect>
+          <circle cx="110" cy="100" r="64" fill="#fff"></circle>
+          <path d="M46 100a64 64 0 0 1 128 0z" fill="#e8262d"></path>
+          <rect x="46" y="94" width="128" height="12" fill="#101a33" stroke="none"></rect>
+          <circle cx="110" cy="100" r="25" fill="#fff"></circle>
+          <circle cx="110" cy="100" r="15" fill="#7fd6f2" stroke-width="4"></circle>
+          <path d="M64 66a56 56 0 0 1 22-18" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"></path>
+          <circle cx="110" cy="166" r="8" fill="#fff3a0"></circle>
+        </g>
+      </svg>
+    </div>
+
+    <div class="card home-card">
+      <div class="home-actions">
+        <button class="btn primary big" id="practiceBtn">
+          <span class="btn-main">Commencer la plongée</span>
+        </button>
+      </div>
+      <ol class="steps">
+        <li><b>1</b><span>Répondez à 7 questions<br>en 20 s chacune</span></li>
+        <li><b>2</b><span>Plus c'est rare,<br>plus vous plongez</span></li>
+        <li><b>3</b><span>Atteignez<br>7 000 m</span></li>
+      </ol>
+      <!-- Statistiques et légende : remplies par app.js -->
+      <div class="stats" id="stats"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <!-- ===================== PARTIE ===================== -->
+  <section id="game" class="screen hidden">
+    <div class="progress" id="progress" aria-label="Progression"></div>
+
+    <div class="card q-card" id="qCard">
+
+      <!-- Question -->
+      <div id="ask">
+        <div class="q-head">
+          <span class="chip" id="qChip"></span>
+          <div class="timer" id="timer" role="timer" aria-live="off">
+            <svg viewBox="0 0 60 60"><circle class="tr-bg" cx="30" cy="30" r="26"></circle><circle class="tr-fg" id="tRing" cx="30" cy="30" r="26"></circle></svg>
+            <b id="tNum">20</b>
+          </div>
+        </div>
+        <h2 class="q-text" id="qText"></h2>
+        <p class="q-hint hidden" id="qHint"></p>
+        <form id="form" autocomplete="off">
+          <input id="ans" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Votre réponse" placeholder="Tapez votre réponse…" maxlength="60">
+          <div class="fb hidden" id="fb" role="status"></div>
+          <div class="tries" id="tries" aria-label="Mauvaises tentatives"></div>
+          <div class="row">
+            <button type="button" class="btn ghost" id="skip">Passer</button>
+            <button type="submit" class="btn primary" id="submit">Valider <kbd>↵</kbd></button>
+          </div>
+        </form>
+        <p class="hint">Les mauvaises réponses sont gratuites tant que le chrono tourne. La première idée de tout le monde vaut peu : creusez plus profond.</p>
+      </div>
+
+      <!-- Révélation après la réponse -->
+      <div id="reveal" class="hidden" aria-live="polite">
+        <div class="rv-top">
+          <div class="rv-art" id="rvArt"></div>
+          <div class="rv-main">
+            <div class="rv-typed" id="rvTyped"></div>
+            <div class="rv-name" id="rvName"></div>
+            <div class="badge" id="rvBadge"></div>
+          </div>
+        </div>
+        <div class="rv-meters"><span id="rvPts">+0</span><small>m plus profond</small></div>
+        <div class="rarity" id="rvMeter"></div>
+        <p class="rv-line" id="rvLine"></p>
+        <div class="rv-tags" id="rvTags"></div>
+        <p class="rv-dex hidden" id="rvDex"></p>
+        <button class="btn primary wide" id="next">Question suivante <kbd>↵</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RÉSULTATS ===================== -->
+  <section id="results" class="screen hidden">
+    <div class="card res-card">
+      <div class="res-hero">
+        <div class="res-label" id="resMode"></div>
+        <div class="res-depth"><span id="resDepth">0</span><small>m</small></div>
+        <div class="res-zone" id="resZone"></div>
+        <div class="res-creature" id="resCreature"></div>
+        <div class="res-grid" id="resGrid"></div>
+      </div>
+      <ol class="res-list" id="resList"></ol>
+      <div class="row">
+        <button class="btn ghost" id="shareBtn">Copier le résultat</button>
+        <button class="btn primary" id="againBtn">Nouvelle plongée</button>
+      </div>
+      <p class="muted center" id="shareMsg"></p>
+      <button class="link" id="homeBtn">← Retour à la surface</button>
+    </div>
+  </section>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<!-- ===================== FENÊTRE D'AIDE ===================== -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-card">
+    <button class="icon-btn close" id="closeModal" aria-label="Fermer">×</button>
+    <h3 id="mTitle">Comment ça marche</h3>
+    <p>Vous avez <b>7 questions</b> et <b>20 secondes</b> pour chacune. Tapez tout ce qui convient. Plus votre réponse est <b>rare</b>, plus vous marquez de points, et chaque point entraîne votre petit sous-marin Poké Ball <b>10 mètres plus profond</b>. Profondeur maximale : 7 000 m.</p>
+    <div class="legend" id="legend2"></div>
+    <h4>Comment la rareté est-elle décidée ?</h4>
+    <p>Pour chaque question, nous classons toutes les réponses valides issues de <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a> selon leur caractère <i>évident</i>, puis nous estimons combien de joueurs y penseraient. Le caractère évident vient de niveaux de notoriété notés à la main (nom connu de tous, favori des fans, perle rare ?), départagés par les données de jeu, et le contexte de la question compte aussi : pour « peut apprendre Surf », les types Eau viennent d'abord à l'esprit. Les réponses qui couvrent la première moitié des propositions de tout le monde sont des Plancton ; la longue traîne au-delà de 97 % est « Un sur un Krillion ».</p>
+    <h4>Votre progression</h4>
+    <p>Votre meilleure profondeur et vos statistiques sont enregistrées dans ce navigateur, <b>pour cette adresse web précise</b>. Une autre adresse (comme un lien de prévisualisation), un autre appareil ou une fenêtre privée repart de zéro. Copiez votre code de sauvegarde pour emporter votre progression.</p>
+    <div class="row save-row"><button class="btn ghost" id="copyCode" type="button">Copier le code de sauvegarde</button></div>
+    <div class="row save-row"><input id="codeBox" type="text" placeholder="Collez un code de sauvegarde…" aria-label="Code de sauvegarde" autocomplete="off" spellcheck="false"><button class="btn primary" id="loadCode" type="button">Restaurer</button></div>
+    <p class="muted" id="codeMsg"></p>
+    <p class="muted">Il s'agit d'une estimation, pas de vraies données de joueurs : certains placements vous sembleront décalés. Les fautes de frappe sont pardonnées. Projet de fan, non affilié à Krillion, Nintendo ou The Pokémon Company.</p>
+  </div>
+</div>
+
+<footer>Données et sprites de <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a> · Inspiré de Krillion · Projet de fan</footer>
+
+<script src="data/pokedata.js?v=2"></script>
+<script src="data/traductions.js?v=2"></script>
+<script src="data/reglages.js?v=2"></script>
+<script src="js/curated.js?v=2"></script>
+<script src="js/engine.js?v=2"></script>
+<script>
+/* Vérifie que tous les fichiers du jeu sont bien chargés */
+(function () {
+  var missing = [];
+  if (!window.POKEDATA) missing.push("data/pokedata.js");
+  if (!window.FR) missing.push("data/traductions.js");
+  if (!window.CURATED) missing.push("js/curated.js");
+  if (!window.Engine) missing.push("js/engine.js (ou une erreur dedans : voir la console, touche F12)");
+  if (missing.length) {
+    document.body.insertAdjacentHTML("afterbegin",
+      '<div style="position:fixed;inset:0;z-index:9999;background:#fff;color:#101a33;padding:24px;font:16px/1.5 system-ui,sans-serif">'
+      + "<h2>Fichiers introuvables ou en erreur</h2><p>Le jeu ne peut pas démarrer. Vérifiez ces fichiers :</p><ul><li>"
+      + missing.join("</li><li>") + "</li></ul><p>Astuce : rechargez la page en ignorant le cache (Ctrl + F5).</p></div>");
+  }
+})();
+</script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>
