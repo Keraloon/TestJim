@@ -33,20 +33,13 @@
     { pts: 100, key: "krillion", name: "Un sur un Krillion" },
   ];
 
-  // Un carré coloré par palier, pour le texte de partage
   const EMOJI = ["⬛", "🟦", "🟩", "🟪", "🟥", "🟨"];
-
-  // Part cumulée des réponses prédites (de la plus évidente à la plus rare)
-  // couverte par chaque palier : Plancton = 50 %, Banc = 75 %, Rare = 90 %, Perle rare = 97 %.
   const CUMULATIVE_SHARE = [0.5, 0.75, 0.9, 0.97];
 
-  // Plus cet exposant est grand, plus les premières réponses « écrasent » les autres.
+
   const ZIPF_EXPONENT = 0.85;
 
-  // Toute question qui a au moins une réponse valide est créée et jouable.
-  // (Seules les questions sans aucune réponse possible, comme « faible face au type Normal », sont écartées.)
 
-  // Étiquette utilisée dans « X est bien … mais ne correspond pas à cette question »
   const CAT_LABEL = {
     pokemon: "un Pokémon",
     move: "une attaque",
@@ -54,14 +47,6 @@
     ability: "un talent",
   };
 
-
-  /* ==========================================================================
-     2. UTILITAIRES
-     ========================================================================== */
-
-  /* Normalise un texte pour comparer des réponses : minuscules, sans accents,
-     sans ponctuation ni espaces. « Électrode » et « electrode » donnent la même clé.
-     Les symboles ♀ et ♂ sont gardés (f / m) pour distinguer les deux Nidoran. */
   const norm = text => String(text)
     .toLowerCase()
     .replace(/♀/g, "f")

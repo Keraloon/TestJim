@@ -31500,6 +31500,10 @@ window.POKEDATA = {
         "n": "Aura Guard",
         "g": 9,
         "f": 5.25
+    },{
+        "n": "Special Order",
+        "g": 9,
+        "f": 5.25
     }],
     "items": [{
         "n": "Master Ball",
