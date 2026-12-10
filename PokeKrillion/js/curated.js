@@ -22,17 +22,29 @@ window.CURATED = [
     id: "lore-gym",
     label: "Champions d'Arène",
     text: "Citez un Champion d'Arène",
+    /* Noms français d'après Poképédia (encart « Champions d'Arène »). Le nom anglais reste accepté (après « | »). */
     tiers: {
-      10: "Pierre|Brock,Ondine|Misty,Major Bob|Lt. Surge|Surge,Érika|Erika,Morgane|Sabrina,Auguste|Blaine,Giovanni,Koga",
-      30: "Albert|Falkner,Hector|Bugsy,Blanche|Whitney,Mortimer|Morty,Chuck,Jasmine,Frédo|Pryce,Sandra|Clair," +
-          "Roxanne,Bastien|Brawly,Voltère|Wattson,Flannery,Norman,Alizée|Winona,Marc|Wallace,Juan," +
+      10: "Pierre|Brock,Ondine|Misty,Major Bob|Lt. Surge|Surge,Erika,Morgane|Sabrina,Auguste|Blaine,Giovanni,Koga",
+      30: /* Johto */
+          "Albert|Falkner,Hector|Bugsy,Blanche|Whitney,Mortimer|Morty,Chuck,Jasmine,Frédo|Pryce,Sandra|Clair," +
+          /* Hoenn */
+          "Roxanne,Bastien|Brawly,Voltère|Wattson,Adriane|Flannery,Norman,Alizée|Winona,Marc|Wallace,Juan," +
+          /* Sinnoh */
           "Pierrick|Roark,Flo|Gardenia,Mélina|Maylene,Lovis|Crasher Wake,Kiméra|Fantina,Charles|Byron," +
-          "Gladys|Candice,Tanguy|Volkner,Tcheren|Cheren,Lilia|Lenora,Artie|Burgh,Inezia|Elesa,Bardane|Clay," +
-          "Carolina|Skyla,Brycen,Drayden,Iris,Viola,Grant,Cornélia|Korrina,Ramos,Lem|Clemont",
-      60: "Lévy et Tatia|Lévy|Tatia|Tate & Liza|Tate|Liza,Valerie,Olympia,Wulfric,Rachid|Cilan,Chili,Cress,Milo," +
-          "Nessa,Kabu,Bea,Allister,Opal,Gordie,Melony,Piers,Raihan",
-      85: "Katy,Brassius,Iono,Kofu,Larry,Ryme,Tulip,Grusha,Jeannine|Janine,Blue",
-      100: "Roxie,Marlon",
+          "Gladys|Candice,Tanguy|Volkner," +
+          /* Unys */
+          "Tcheren|Cheren,Aloé|Lenora,Artie|Burgh,Inezia|Elesa,Bardane|Clay,Carolina|Skyla,Zhu|Brycen,Watson|Drayden,Iris," +
+          /* Kalos */
+          "Violette|Viola,Lino|Grant,Cornélia|Korrina,Amaro|Ramos,Lem|Clemont",
+      60: "Lévy & Tatia|Lévy|Tatia|Tate & Liza|Tate|Liza,Valériane|Valerie,Astera|Olympia,Urup|Wulfric," +
+          "Rachid|Cilan,Armando|Chili,Noa|Cress," +
+          /* Galar */
+          "Percy|Milo,Donna|Nessa,Kabu,Faïza|Bea,Alistair|Allister,Sally|Opal,Chaz|Gordie,Lona|Melony," +
+          "Peterson|Piers,Roy|Raihan,Travis|Bede,Rosemary|Marnie",
+      85: /* Paldea */
+          "Éra|Katy,Colza|Brassius,Mashynn|Iono,Kombu|Kofu,Okuba|Larry,Laïm|Ryme,Tully|Tulip,Grusha," +
+          "Jeannine|Janine,Blue",
+      100: "Strykna|Roxie,Amana|Marlon",
     }
   },
 
@@ -68,13 +80,19 @@ window.CURATED = [
     id: "lore-elite",
     label: "Dresseurs",
     text: "Citez un membre du Conseil 4 ou un Maître",
+    /* Noms français d'après Poképédia (Conseil 4, Maître Pokémon, Ligues Pokémon). Le nom anglais reste accepté (après « | »). */
     tiers: {
-      10: "Peter|Lance,Cynthia,Olga|Lorelei,Aldo|Bruno,Agatha,Pierre Rochard|Steven",
-      30: "Will,Marion|Karen,Damien|Sidney,Spectra|Phoebe,Glacia,Drake,Marc|Wallace,Aaron,Terry|Bertha,Flint," +
-          "Lucio|Lucian,Blue",
-      60: "Anis|Shauntal,Pieris|Grimsley,Percila|Caitlin,Kunz|Marshal,Alder,Iris,Dianthéa|Diantha,Malva," +
-          "Narcisse|Siebold,Thym|Wikstrom,Lavande|Drasna,Tarak|Leon,Red",
-      85: "Hala,Olivia,Acerola,Kahili,Molayne,Geeta,Rika,Poppy,Larry,Hassel,Nemona,Kieran",
+      10: "Peter|Lance,Cynthia,Olga|Lorelei,Aldo|Bruno,Agatha,Pierre Rochard|Pierre|Steven",
+      30: "Clément|Will,Koga,Marion|Karen,Damien|Sidney,Spectra|Phoebe,Glacia,Aragon|Drake,Marc|Wallace,Aaron,Terry|Bertha," +
+          "Adrien|Flint,Lucio|Lucian,Blue",
+      60: "Anis|Shauntal,Pieris|Grimsley,Percila|Caitlin,Kunz|Marshal,Goyah|Alder,Iris,Dianthéa|Diantha,Malva," +
+          "Narcisse|Siebold,Thyméo|Wikstrom,Dracéna|Drasna,Tarak|Leon,Red",
+      85: "Pectorius|Hala,Alyxia|Olivia,Margie|Acerola,Kahili,Molène|Molayne,Alisma|Geeta,Cayenn|Rika,Popi|Poppy," +
+          "Okuba|Larry,Hassa|Hassel,Menzi|Nemona,Kassis|Kieran," +
+          /* Anciens Maîtres de la Ligue de Galar */
+          "Mustar|Mustard,Dhilan|Peony",
+      /* Maître de Let's Go, Maîtres d'Alola (le joueur), Conseil 4 de la Ligue Myrtille */
+      100: "Trace,Elio,Selene,Taro|Lacey,Rubépin|Crispin,Nérine|Amarys,Irido|Drayton",
     }
   },
 
@@ -112,13 +130,12 @@ window.CURATED = [
   {
     id: "lore-boss",
     label: "Méchants",
-    text: "Citez le chef d'une Team",
+    text: "Citez le chef d'une équipe maléfique",
     tiers: {
       10: "Giovanni",
       30: "Arthur|Archie,Maxie,Hélio|Cyrus,Ghetsis,Lysandre",
       60: "Guzma,Lusamine,Rose|Chairman Rose,Colress",
-      85: "Penny, Peterson|Piers",
-      100: "Evice|Nosfrat, Greevil|Malafid",
+      85: "Penny",
     },
     minPool: 8
   },

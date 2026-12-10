@@ -33,13 +33,20 @@
     { pts: 100, key: "krillion", name: "Un sur un Krillion" },
   ];
 
+  // Un carré coloré par palier, pour le texte de partage
   const EMOJI = ["⬛", "🟦", "🟩", "🟪", "🟥", "🟨"];
+
+  // Part cumulée des réponses prédites (de la plus évidente à la plus rare)
+  // couverte par chaque palier : Plancton = 50 %, Banc = 75 %, Rare = 90 %, Perle rare = 97 %.
   const CUMULATIVE_SHARE = [0.5, 0.75, 0.9, 0.97];
 
-
+  // Plus cet exposant est grand, plus les premières réponses « écrasent » les autres.
   const ZIPF_EXPONENT = 0.85;
 
+  // Toute question qui a au moins une réponse valide est créée et jouable.
+  // (Seules les questions sans aucune réponse possible, comme « faible face au type Normal », sont écartées.)
 
+  // Étiquette utilisée dans « X est bien … mais ne correspond pas à cette question »
   const CAT_LABEL = {
     pokemon: "un Pokémon",
     move: "une attaque",
@@ -47,6 +54,14 @@
     ability: "un talent",
   };
 
+
+  /* ==========================================================================
+     2. UTILITAIRES
+     ========================================================================== */
+
+  /* Normalise un texte pour comparer des réponses : minuscules, sans accents,
+     sans ponctuation ni espaces. « Électrode » et « electrode » donnent la même clé.
+     Les symboles ♀ et ♂ sont gardés (f / m) pour distinguer les deux Nidoran. */
   const norm = text => String(text)
     .toLowerCase()
     .replace(/♀/g, "f")
@@ -304,11 +319,12 @@
        frenchOf / englishOf : donnent les deux noms d'un élément
        baseEntry            : donne { f, ref } de l'élément
        nameTest             : condition sur un nom (texte) */
-  function entriesMatchingNames(items, frenchOf, englishOf, baseEntry, nameTest) {
+  function entriesMatchingNames(items, frenchOf, englishOf, baseEntry, nameTest, options = {}) {
     return items.flatMap(item => {
       const french = frenchOf(item);
       const english = englishOf(item);
-      const accepted = [french, english]
+      // Option « frenchOnly » : seul le nom FRANÇAIS compte (le nom anglais ne peut pas qualifier le Pokémon)
+      const accepted = (options.frenchOnly ? [french] : [french, english])
         .filter(nameTest)
         .filter((name, i, all) => all.findIndex(other => norm(other) === norm(name)) === i);
       if (!accepted.length) return [];
@@ -317,10 +333,10 @@
     });
   }
 
-  const pokemonEntriesMatching = nameTest => entriesMatchingNames(
+  const pokemonEntriesMatching = (nameTest, options) => entriesMatchingNames(
     P, pokemonName, p => p.n,
     p => ({ key: "p:" + p.id, f: p.f, ref: { kind: "pokemon", id: p.id, types: p.t } }),
-    nameTest);
+    nameTest, options);
 
   const hasMatchingName = (items, frenchOf, englishOf, nameTest) =>
     items.some(item => [frenchOf(item), englishOf(item)].some(nameTest));
@@ -407,12 +423,9 @@
     "forest": "dans une forêt",
     "grassland": "dans les prairies",
     "mountain": "dans les montagnes",
-    "rough-terrain": "sur un terrain accidenté",
     "sea": "dans la mer",
-    "urban": "en ville",
-    "waters-edge": "au bord de l'eau",
   };
-  const habitatKey = habitat => habitat.toLowerCase().replace(/[ ']/g, "-").replace("water-s-edge", "waters-edge");
+  const habitatKey = habitat => habitat.toLowerCase().replace(/[ ']/g, "-");
 
   const MOVE_CLASS_PHRASE = { physical: "physique", special: "spéciale", status: "de statut" };
   const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -436,6 +449,12 @@
   TYPES.forEach(t => addTemplate("type", "type-" + t, "Type " + typeName(t),
     `Citez un Pokémon de type ${typeName(t)}`,
     () => pokemonEntries(P.filter(p => p.t.includes(t))), "pokemon"));
+
+  /* ---------- Types : Pokémon de ce type ET d'aucun autre (type pur) ---------- */
+  TYPES.forEach(t => addTemplate("type", "mono-" + t, "Type " + typeName(t) + " seul",
+    `Citez un Pokémon UNIQUEMENT de type ${typeName(t)}`,
+    () => pokemonEntries(P.filter(p => p.t.length === 1 && p.t[0] === t)), "pokemon",
+    { hint: "Un seul type : les Pokémon à double type ne comptent pas." }));
 
   /* ---------- Régions ---------- */
   REGIONS.forEach((r, index) => addTemplate("region", "region-" + r, regionName(r),
@@ -691,11 +710,13 @@
 
   // Questions sur la forme du nom : le nom français OU anglais peut convenir
   [
-    ["double", "Citez un Pokémon dont le nom contient une lettre doublée", name => /(.)\1/.test(norm(name))],
-    ["short",  "Citez un Pokémon dont le nom fait 5 lettres ou moins",     name => norm(name).length <= 5],
-    ["long",   "Citez un Pokémon dont le nom fait 10 lettres ou plus",     name => norm(name).length >= 10],
-  ].forEach(([id, text, nameTest]) => addTemplate("wordplay", "word-" + id, "Jeux de mots",
-    text, () => pokemonEntriesMatching(nameTest), "pokemon",
+    // frenchOnly : pour les questions de longueur, seul le nom FRANÇAIS compte : un Pokémon dont seul
+    // le nom anglais est assez court / long n'est PAS une réponse valide
+    ["double", "Citez un Pokémon dont le nom contient une lettre doublée", name => /(.)\1/.test(norm(name)), false],
+    ["short",  "Citez un Pokémon dont le nom fait 5 lettres ou moins",     name => norm(name).length <= 5, true],
+    ["long",   "Citez un Pokémon dont le nom fait 10 lettres ou plus",     name => norm(name).length >= 10, true],
+  ].forEach(([id, text, nameTest, frenchOnly]) => addTemplate("wordplay", "word-" + id, "Jeux de mots",
+    text, () => pokemonEntriesMatching(nameTest, { frenchOnly }), "pokemon",
     { hint: "Le nom français ou le nom anglais convient." }));
 
   /* ---------- Questions « lore » écrites à la main (js/curated.js) ---------- */

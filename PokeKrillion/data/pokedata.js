@@ -30247,6 +30247,14 @@ window.POKEDATA = {
         "c": "special",
         "g": 9,
         "f": 8.51
+    }, {
+        "p": 200,
+        "pr": 0,
+        "n": "Nihil Light",
+        "t": "Dragon",
+        "c": "special",
+        "g": 9,
+        "f": 8.51
     }],
     "abilities": [{
         "n": "Stench",

@@ -528,6 +528,74 @@ window.OVERRIDES = {
     "p:987": 2,
     "p:1006": 2
   },
+  "mono-Fire": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Water": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Electric": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Grass": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Ice": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Fighting": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Poison": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Ground": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Flying": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Psychic": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Bug": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Rock": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Ghost": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Dragon": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Dark": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Steel": {
+    "p:493": 1,
+    "p:773": 1
+  },
+  "mono-Fairy": {
+    "p:493": 1,
+    "p:773": 1
+  },
   "region-Kanto": {
     "p:5": 2,
     "p:8": 2,
@@ -1381,9 +1449,6 @@ window.OVERRIDES = {
   "form-hisui": {
     "p:570": 2,
     "p:706": 3
-  },
-  "letter-U": {
-    "p:521": 4
   },
   "lore-team": {
     "c:Team Aqua": 2,
